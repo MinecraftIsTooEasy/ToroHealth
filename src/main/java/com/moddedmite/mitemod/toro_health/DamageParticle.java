@@ -31,6 +31,7 @@ public class DamageParticle extends EntityFX {
         particleMaxAge = LIFESPAN;
         this.damage = damage;
         this.text = ToroHealthFormatting.formatAmount(Math.abs(damage));
+        this.shouldOnTop = !ToroHealthConfigs.disableDamageParticleThroughWalls();
     }
 
     @Override

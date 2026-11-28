@@ -16,6 +16,7 @@ public class ToroHealth implements ModInitializer {
     public void onInitialize() {
         ModResourceManager.addResourcePackDomain(MOD_ID);
         Handlers.Tick.register(new ToroHealthTickListener());
+        com.moddedmite.mitemod.toro_health.network.TargetStats.register();
 
         InitializationHandler.getInstance().registerInitializationHandler(new IInitializationHandler() {
             @Override

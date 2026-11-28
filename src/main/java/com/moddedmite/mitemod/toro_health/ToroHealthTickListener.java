@@ -15,6 +15,7 @@ public class ToroHealthTickListener implements ITickListener {
 
     @Override
     public void onClientTick(Minecraft client) {
+        com.moddedmite.mitemod.toro_health.network.TargetStats.onClientTick(client);
     }
 
     @Override

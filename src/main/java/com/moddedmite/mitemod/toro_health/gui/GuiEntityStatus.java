@@ -12,6 +12,7 @@ import org.lwjgl.opengl.GL11;
 import com.moddedmite.mitemod.toro_health.ToroHealth;
 import com.moddedmite.mitemod.toro_health.ToroHealthConfigs;
 import com.moddedmite.mitemod.toro_health.display.BarDisplay;
+import com.moddedmite.mitemod.toro_health.display.EffectDisplay;
 import com.moddedmite.mitemod.toro_health.display.EntityDisplay;
 import com.moddedmite.mitemod.toro_health.display.HeartsDisplay;
 import com.moddedmite.mitemod.toro_health.display.NumericDisplay;
@@ -144,6 +145,13 @@ public class GuiEntityStatus extends Gui {
             barDisplay.draw();
         } else if (ToroHealthConfigs.entityStatusDisplay() == ToroHealthConfigs.EntityStatusDisplay.HEARTS) {
             heartsDisplay.draw();
+        }
+
+        if (entity != null && ToroHealthConfigs.showPotionEffects()) {
+            int effectX = screenX + (ToroHealthConfigs.showEntityModel() ? 43 : 3);
+            int baseY = screenY + (ToroHealthConfigs.statusDisplayPosition().isBottom() ? 6 : 0);
+            int effectY = baseY + (ToroHealthConfigs.entityStatusDisplay() == ToroHealthConfigs.EntityStatusDisplay.NUMERIC ? 36 : 32);
+            EffectDisplay.draw(mc, this, entity, effectX, effectY);
         }
     }
 

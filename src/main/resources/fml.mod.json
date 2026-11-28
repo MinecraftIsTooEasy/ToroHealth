@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "id": "${id}",
-  "version": "${version}",
-  "name": "${name}",
+  "id": "torohealth",
+  "version": "2.0.9",
+  "name": "ToroHealth",
   "description": "Shows health bars and damage indicators for entities in the crosshair. Ported from ToroHealthMod by torocraft.",
   "authors": [
     "ToroCraft",
@@ -30,7 +30,7 @@
     "fishmodloader": ">=3.4.0",
     "minecraft": "1.6.4-mite",
     "java": ">=17",
-    "rusted_iron_core": ">=1.5.0"
+    "rusted_iron_core": ">=1.5.5"
   },
   "accessWidener": "toro_health.accesswidener"
 }

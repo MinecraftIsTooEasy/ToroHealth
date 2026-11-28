@@ -29,10 +29,22 @@ public class ToroHealthConfigs extends SimpleConfigs {
         NONE, BASIC, HEAVY
     }
 
+    public enum InWorldBarVisibility {
+        NONE, WHEN_HOLDING_WEAPON, ALWAYS
+    }
+
+    public enum InWorldBarLight {
+        ENTITY_LIGHT, FULL_BRIGHT
+    }
+
     public static final ConfigBoolean showEntityModel =
             new ConfigBoolean("toro_health.show_entity_model", true, "config.comment.toro_health.show_entity_model");
     public static final ConfigBoolean showDamageParticles =
             new ConfigBoolean("toro_health.show_damage_particles", true, "config.comment.toro_health.show_damage_particles");
+    public static final ConfigBoolean disableDamageParticleThroughWalls =
+            new ConfigBoolean("toro_health.disable_damage_particle_through_walls", false, "config.comment.toro_health.disable_damage_particle_through_walls");
+    public static final ConfigBoolean showPotionEffects =
+            new ConfigBoolean("toro_health.show_potion_effects", true, "config.comment.toro_health.show_potion_effects");
     public static final ConfigEnum<EntityStatusDisplay> entityStatusDisplay =
             new ConfigEnum<>("toro_health.entity_status_display", EntityStatusDisplay.HEARTS, "config.comment.toro_health.entity_status_display");
     public static final ConfigEnum<StatusDisplayPosition> statusDisplayPosition =
@@ -51,6 +63,24 @@ public class ToroHealthConfigs extends SimpleConfigs {
             new ConfigColor("toro_health.damage_color", "#FFFF0000", "config.comment.toro_health.damage_color");
     public static final ConfigColor healColor =
             new ConfigColor("toro_health.heal_color", "#FF00FF00", "config.comment.toro_health.heal_color");
+    public static final ConfigEnum<InWorldBarVisibility> inWorldBarVisibility =
+            new ConfigEnum<>("toro_health.in_world_bar_visibility", InWorldBarVisibility.ALWAYS, "config.comment.toro_health.in_world_bar_visibility");
+    public static final ConfigEnum<InWorldBarLight> inWorldBarLight =
+            new ConfigEnum<>("toro_health.in_world_bar_light", InWorldBarLight.ENTITY_LIGHT, "config.comment.toro_health.in_world_bar_light");
+    public static final ConfigBoolean inWorldBarOnlyWhenLookingAt =
+            new ConfigBoolean("toro_health.in_world_bar_only_when_looking_at", false, "config.comment.toro_health.in_world_bar_only_when_looking_at");
+    public static final ConfigBoolean inWorldBarOnlyWhenHurt =
+            new ConfigBoolean("toro_health.in_world_bar_only_when_hurt", false, "config.comment.toro_health.in_world_bar_only_when_hurt");
+    public static final ConfigInteger inWorldBarDistance =
+            new ConfigInteger("toro_health.in_world_bar_distance", 64, 8, 256, true, "config.comment.toro_health.in_world_bar_distance");
+    public static final ConfigColor inWorldFriendColor =
+            new ConfigColor("toro_health.in_world_friend_color", "#FF00FF00", "config.comment.toro_health.in_world_friend_color");
+    public static final ConfigColor inWorldFriendColorSecondary =
+            new ConfigColor("toro_health.in_world_friend_color_secondary", "#FF008000", "config.comment.toro_health.in_world_friend_color_secondary");
+    public static final ConfigColor inWorldFoeColor =
+            new ConfigColor("toro_health.in_world_foe_color", "#FFFF0000", "config.comment.toro_health.in_world_foe_color");
+    public static final ConfigColor inWorldFoeColorSecondary =
+            new ConfigColor("toro_health.in_world_foe_color_secondary", "#FF800000", "config.comment.toro_health.in_world_foe_color_secondary");
 
     private static final ToroHealthConfigs INSTANCE = new ToroHealthConfigs();
 
@@ -61,6 +91,8 @@ public class ToroHealthConfigs extends SimpleConfigs {
                 List.of(
                         showEntityModel,
                         showDamageParticles,
+                        disableDamageParticleThroughWalls,
+                        showPotionEffects,
                         entityStatusDisplay,
                         statusDisplayPosition,
                         skin,
@@ -69,7 +101,16 @@ public class ToroHealthConfigs extends SimpleConfigs {
                         statusDisplayScale,
                         hideDelay,
                         damageColor,
-                        healColor
+                        healColor,
+                        inWorldBarVisibility,
+                        inWorldBarLight,
+                        inWorldBarOnlyWhenLookingAt,
+                        inWorldBarOnlyWhenHurt,
+                        inWorldBarDistance,
+                        inWorldFriendColor,
+                        inWorldFriendColorSecondary,
+                        inWorldFoeColor,
+                        inWorldFoeColorSecondary
                 )
         );
     }
@@ -84,6 +125,14 @@ public class ToroHealthConfigs extends SimpleConfigs {
 
     public static boolean showDamageParticles() {
         return showDamageParticles.getBooleanValue();
+    }
+
+    public static boolean disableDamageParticleThroughWalls() {
+        return disableDamageParticleThroughWalls.getBooleanValue();
+    }
+
+    public static boolean showPotionEffects() {
+        return showPotionEffects.getBooleanValue();
     }
 
     public static EntityStatusDisplay entityStatusDisplay() {
@@ -120,5 +169,41 @@ public class ToroHealthConfigs extends SimpleConfigs {
 
     public static int healColor() {
         return healColor.getColorInteger();
+    }
+
+    public static InWorldBarVisibility inWorldBarVisibility() {
+        return inWorldBarVisibility.getEnumValue();
+    }
+
+    public static InWorldBarLight inWorldBarLight() {
+        return inWorldBarLight.getEnumValue();
+    }
+
+    public static boolean inWorldBarOnlyWhenLookingAt() {
+        return inWorldBarOnlyWhenLookingAt.getBooleanValue();
+    }
+
+    public static boolean inWorldBarOnlyWhenHurt() {
+        return inWorldBarOnlyWhenHurt.getBooleanValue();
+    }
+
+    public static int inWorldBarDistance() {
+        return inWorldBarDistance.getIntegerValue();
+    }
+
+    public static int inWorldFriendColor() {
+        return inWorldFriendColor.getColorInteger();
+    }
+
+    public static int inWorldFriendColorSecondary() {
+        return inWorldFriendColorSecondary.getColorInteger();
+    }
+
+    public static int inWorldFoeColor() {
+        return inWorldFoeColor.getColorInteger();
+    }
+
+    public static int inWorldFoeColorSecondary() {
+        return inWorldFoeColorSecondary.getColorInteger();
     }
 }

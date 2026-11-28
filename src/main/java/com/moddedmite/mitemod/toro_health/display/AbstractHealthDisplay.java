@@ -17,6 +17,10 @@ public abstract class AbstractHealthDisplay implements ToroHealthDisplay {
     }
 
     protected Relation determineRelation() {
+        return determineRelation(entity);
+    }
+
+    public static Relation determineRelation(EntityLivingBase entity) {
         if (entity instanceof EntityMob) {
             return Relation.FOE;
         } else if (entity instanceof EntitySlime) {
